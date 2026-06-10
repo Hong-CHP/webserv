@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test saveJsonData</title>
+</head>
+<body style="font-family: Arial, sans-serif; max-width: 600px; margin: 2rem auto; padding: 1rem;">
+    <h1>Test saveJsonData</h1>
+
+    <form id="jsonForm">
+        <p>
+            <label>Name: <input type="text" name="name" required></label>
+        </p>
+        <p>
+            <label>Email: <input type="email" name="email" required></label>
+        </p>
+        <p>
+            <label>Message: <input type="text" name="message" required></label>
+        </p>
+        <button type="submit">Send JSON</button>
+    </form>
+
+    <div id="result" style="margin-top: 1rem; color: green;"></div>
+
+    <script>
+        const form = document.getElementById("jsonForm");
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const data = {
+                name: form.name.value,
+                email: form.email.value,
+                message: form.message.value
+            };
+
+            try {
+                const response = await fetch("/api", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.status === 201) {
+                    document.getElementById("result").innerText = "✅ JSON saved successfully!";
+                } else {
+                    document.getElementById("result").innerText = "❌ Failed to save JSON. Status: " + response.status;
+                }
+            } catch (err) {
+                document.getElementById("result").innerText = "❌ Error: " + err;
+            }
+        });
+    </script>
+</body>
+</html>

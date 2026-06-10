@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yoga Studio</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 1rem; background: linear-gradient(135deg, #e8f5e8, #f0f8ff); }
+        .header { background: linear-gradient(45deg, #4a90e2, #7fb3d3); color: white; padding: 2rem; border-radius: 12px; text-align: center; }
+        .nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+        .nav a { background: #4a90e2; color: white; padding: 0.75rem 1rem; text-decoration: none; border-radius: 6px; }
+        .section { background: white; padding: 1.5rem; border-radius: 8px; margin: 1rem 0; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🧘‍♀️ Yoga Studio</h1>
+        <p>Centre de bien-être - Uploads distribués par zone</p>
+    </div>
+
+    <nav class="nav">
+        <a href="/">Accueil</a>
+        <a href="/classes/">Cours</a>
+        <a href="/booking/">Réserver</a>
+        <a href="/gallery/">Galerie</a>
+        <a href="/api/">API</a>
+        <a href="/cgi-bin/">CGI</a>
+    </nav>
+
+    <div class="section">
+        <h2>Bienvenue dans notre studio</h2>
+        <p>Uploads spécialisés : booking, gallery et cgi-bin ont leurs propres dossiers</p>
+        
+        <h3>Zones avec upload :</h3>
+        <ul>
+            <li><strong>/booking/uploads</strong> - Certificats médicaux, photos profil</li>
+            <li><strong>/gallery/uploads</strong> - Photos des cours, événements</li>
+            <li><strong>/cgi-bin/uploads</strong> - Données pour scripts</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h3>🆕 Réservation rapide</h3>
+        <form action="/booking/quick_book.py" method="POST">
+            <p>
+                <select name="course" required>
+                    <option value="">Choisir un cours</option>
+                    <option value="hatha">Hatha Yoga</option>
+                    <option value="vinyasa">Vinyasa Flow</option>
+                    <option value="yin">Yin Yoga</option>
+                </select>
+            </p>
+            <p><input type="email" name="email" placeholder="Email" required></p>
+            <button type="submit">Réserver</button>
+        </form>
+    </div>
+
+    <div class="section">
+        <h3>📸 Partager une photo</h3>
+        <form action="/gallery/upload.py" method="POST" enctype="multipart/form-data">
+            <p><input type="file" name="photo" accept="image/*" required></p>
+            <p><input type="text" name="caption" placeholder="Description de la photo"></p>
+            <button type="submit">Partager</button>
+        </form>
+    </div>
+</body>
+</html>

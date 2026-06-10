@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>Réservations</title></head>
+<body style="font-family: Arial; max-width: 600px; margin: 2rem auto; padding: 1rem;">
+    <h1>📅 Réservation</h1>
+    <form method="POST">
+        <!-- <input type="hidden" name="_redirect" value="/reservations/success.html"> -->
+        <p><label>Date : <input type="date" name="date" required></label></p>
+        <p><label>Heure : <input type="time" name="time" required></label></p>
+        <p><label>Personnes : <input type="number" name="guests" min="1" max="10" required></label></p>
+        <button type="submit">Réserver</button>
+    </form>
+    <p><a href="/">← Retour accueil</a></p>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Contact Restaurant</title></head>
+<body style="font-family: Arial; max-width: 600px; margin: 2rem auto; padding: 1rem;">
+    <h1>Contact</h1>
+    <form action="/cgi-bin/contact.py" method="POST">
+        <p><label>Nom : <input type="text" name="name" required></label></p>
+        <p><label>Email : <input type="email" name="email" required></label></p>
+        <p><label>Message : <textarea name="message" rows="4" required></textarea></label></p>
+        <button type="submit">Envoyer</button>
+    </form>
+    <p><a href="/">Retour accueil</a></p>
+</body>
+</html>

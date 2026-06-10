@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Delete Method Test</title>
+
+<script>
+function sendDelete() {
+    var xhr = new XMLHttpRequest();
+
+    var filename = document.getElementById("fname").value;
+
+    xhr.open("DELETE", "/admin/" + filename, true);
+
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+            document.getElementById("result").innerHTML =
+                "Response: " + xhr.status + " " + xhr.responseText;
+        }
+    };
+
+    xhr.send();
+}
+</script>
+
+</head>
+
+<body>
+    <h1>Test DELETE Method</h1>
+
+    <p>Enter file name inside /admin to delete:</p>
+
+    <input type="text" id="fname" value="delete_me.txt">
+    <button onclick="sendDelete()">DELETE</button>
+
+    <p id="result"></p>
+
+    <a href="index.html">Back</a>
+</body>
+</html>

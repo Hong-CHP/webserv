@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurant Local</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 2rem; background: #f8f4e6; }
+        .header { background: #8b4513; color: white; padding: 1rem; border-radius: 8px; text-align: center; }
+        .nav { margin: 1rem 0; }
+        .nav a { background: #d2691e; color: white; padding: 0.5rem 1rem; margin: 0.25rem; text-decoration: none; border-radius: 4px; }
+        .nav a:hover { background: #a0522d; }
+        .content { background: white; padding: 2rem; border-radius: 8px; margin: 1rem 0; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🍕 Restaurant Local</h1>
+        <p>Test Webserv - GET/POST autorisés</p>
+    </div>
+
+    <nav class="nav">
+        <a href="/">Accueil</a>
+        <a href="/menu/">Menu</a>
+        <a href="/contact/">Contact</a>
+        <a href="/reservations/">Réservations</a>
+        <a href="/admin/">Admin</a>
+    </nav>
+
+    <div class="content">
+        <h2>Bienvenue au Restaurant</h2>
+        <p>Testez notre serveur HTTP avec upload centralisé dans <strong>/uploads</strong></p>
+        
+        <h3>Tests rapides :</h3>
+        <ul>
+            <li><a href="/menu/menu.html">Voir le menu</a></li>
+            <li><a href="/contact/?form=true">Formulaire contact</a></li>
+            <li><a href="/reservations/?date=today">Réserver une table</a></li>
+        </ul>
+        
+        <h3>Upload de fichier (POST) :</h3>
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+            <p>
+                <label>Fichier : <input type="file" name="file" required></label><br>
+                <label>Description : <input type="text" name="description" placeholder="Menu du jour..."></label><br>
+                <button type="submit" style="background: #d2691e; color: white; padding: 0.5rem 1rem; border: none; border-radius: 4px; margin-top: 0.5rem;">📤 Uploader</button>
+            </p>
+        </form>
+    </div>
+</body>
+</html>

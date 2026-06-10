@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Réservation Yoga</title></head>
+<body style="font-family: Arial; max-width: 600px; margin: 2rem auto; padding: 1rem;">
+    <h1>🧘 Réservation de cours</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <p><label>Cours : <select name="course"><option>Hatha</option><option>Vinyasa</option></select></label></p>
+        <p><label>Date : <input type="date" name="date" required></label></p>
+        <p><label>Certificat médical : <input type="file" name="certificate"></label></p>
+        <button type="submit">Confirmer</button>
+    </form>
+    <p><a href="/">← Accueil</a></p>
+</body>
+</html>

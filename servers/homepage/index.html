@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage - Webserv Test</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🏠 Homepage</div>
+            <ul>
+                <li><a href="/">Accueil</a></li>
+                <li><a href="/about.html">À propos</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+                <li><a href="/cgi-bin/">CGI Tests</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <img src="homepage.png" alt="Homepage Logo" class="hero-image">
+                <div class="hero-text">
+                    <h1>Bienvenue sur Homepage</h1>
+                    <p>Site de test pour le projet Webserv - École 42 (GET only)</p>
+                    <div class="buttons">
+                        <a href="/cgi-bin/hello.py" class="btn primary">Test CGI Python</a>
+                        <a href="/cgi-bin/info.sh" class="btn secondary">Test CGI Bash</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <h2>Fonctionnalités testées</h2>
+            <div class="feature-grid">
+                <div class="feature">
+                    <h3>🐍 Scripts Python</h3>
+                    <p>Test des scripts CGI en Python3</p>
+                    <a href="/cgi-bin/hello.py?name=test&message=bonjour" class="btn-small">Test avec paramètres</a>
+                </div>
+                <div class="feature">
+                    <h3>🔧 Scripts Bash</h3>
+                    <p>Exécution de scripts shell</p>
+                    <a href="/cgi-bin/info.sh?action=sysinfo" class="btn-small">Test système</a>
+                </div>
+                <div class="feature">
+                    <h3>📂 Autoindex</h3>
+                    <p>Navigation dans les dossiers</p>
+                    <a href="/cgi-bin/" class="btn-small">Explorer /cgi-bin</a>
+                </div>
+                <div class="feature">
+                    <h3>🌐 Méthodes HTTP</h3>
+                    <p>Test des méthodes GET</p>
+                    <a href="/cgi-bin/hello.py?method=GET" class="btn-small">Test GET</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="test-links">
+            <h2>Tests CGI avec paramètres GET</h2>
+            <div class="test-grid">
+                <div class="test-item">
+                    <h3>Test Python - Informations utilisateur</h3>
+                    <p>Envoi de paramètres via URL</p>
+                    <a href="/cgi-bin/hello.py?name=Julien&school=42&project=webserv" class="btn primary">
+                        Test avec nom et projet
+                    </a>
+                </div>
+                
+                <div class="test-item">
+                    <h3>Test Bash - Informations système</h3>
+                    <p>Récupération d'infos serveur</p>
+                    <a href="/cgi-bin/info.sh?show=processes&limit=10" class="btn secondary">
+                        Afficher processus
+                    </a>
+                </div>
+                
+                <div class="test-item">
+                    <h3>Test Python - Variables d'environnement</h3>
+                    <p>Analyse des en-têtes HTTP</p>
+                    <a href="/cgi-bin/hello.py?debug=true&show_env=all" class="btn primary">
+                        Mode debug
+                    </a>
+                </div>
+                
+                <div class="test-item">
+                    <h3>Test Bash - Espace disque</h3>
+                    <p>Informations système détaillées</p>
+                    <a href="/cgi-bin/info.sh?action=disk&format=human" class="btn secondary">
+                        Espace disque
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="cgi-form-section">
+            <h2>Zone CGI (POST autorisé)</h2>
+            <p class="info-note">
+                ⚠️ Les formulaires POST ne sont autorisés que dans la zone /cgi-bin/
+            </p>
+            <div class="cgi-zone">
+                <h3>Formulaire de test CGI (POST)</h3>
+                <form action="/cgi-bin/form_handler.py" method="POST" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="name">Nom :</label>
+                        <input type="text" id="name" name="name" value="Test User" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email :</label>
+                        <input type="email" id="email" name="email" value="test@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="file">Fichier à uploader :</label>
+                        <input type="file" id="file" name="file">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message :</label>
+                        <textarea id="message" name="message" rows="4">Test de formulaire CGI avec POST</textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn primary">📤 Envoyer (POST vers CGI)</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="navigation-tests">
+            <h2>Tests de navigation</h2>
+            <div class="nav-grid">
+                <a href="/about.html" class="nav-card">
+                    <h3>📄 Page À propos</h3>
+                    <p>Page statique HTML</p>
+                </a>
+                
+                <a href="/contact.html" class="nav-card">
+                    <h3>📞 Page Contact</h3>
+                    <p>Informations de contact</p>
+                </a>
+                
+                <a href="/cgi-bin/" class="nav-card">
+                    <h3>📁 Dossier CGI</h3>
+                    <p>Autoindex du dossier cgi-bin</p>
+                </a>
+                
+                <a href="/styles.css" class="nav-card">
+                    <h3>🎨 Fichier CSS</h3>
+                    <p>Test fichier statique</p>
+                </a>
+                
+                <a href="/homepage.png" class="nav-card">
+                    <h3>🖼️ Image</h3>
+                    <p>Test fichier image</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Homepage - Webserv Test Project (GET + CGI POST)</p>
+    </footer>
+</body>
+</html>
